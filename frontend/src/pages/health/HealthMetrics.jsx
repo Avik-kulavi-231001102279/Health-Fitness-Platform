@@ -62,8 +62,8 @@ export default function HealthMetrics() {
     fetchMetrics();
   }, []);
 
-  const fetchMetrics = async () => {
-    setLoading(true);
+  const fetchMetrics = async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const [wRes, waterTodayRes, waterHistRes, sRes] = await Promise.all([
         progressService.getWeightHistory(),
@@ -78,7 +78,7 @@ export default function HealthMetrics() {
     } catch (err) {
       console.error('Failed to load metrics:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -98,12 +98,14 @@ export default function HealthMetrics() {
   };
 
   const handleLogWater = async (amount) => {
+    setTodayWater((prev) => prev + amount);
     try {
       await progressService.logWater(amount);
       toast.success(`+${amount}ml water logged!`);
-      fetchMetrics();
+      fetchMetrics(true);
     } catch (err) {
       toast.error('Failed to log water');
+      fetchMetrics(true);
     }
   };
 
@@ -293,7 +295,7 @@ export default function HealthMetrics() {
 
           <div className="w-full bg-gray-100 dark:bg-dark-700 h-3 rounded-full overflow-hidden">
             <div
-              className="bg-cyan-500 h-full rounded-full transition-all duration-500"
+              className="h-full rounded-full transition-[width] duration-[2200ms] ease-in-out bg-gradient-to-r from-cyan-500 via-sky-300 to-cyan-500 animate-water-flow"
               style={{ width: `${Math.min((todayWater / waterTarget) * 100, 100)}%` }}
             />
           </div>

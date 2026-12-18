@@ -106,7 +106,7 @@ export default function AnimatedLogo({
               ease: 'easeInOut'
             }}
           >
-            <Dumbbell size={config.icon} strokeWidth={2.5} />
+            <Dumbbell size={config.icon} strokeWidth={2.5} className="animated-logo-icon" />
           </motion.div>
         </motion.div>
 

@@ -1,30 +1,36 @@
 const { askAILifestyleAssistant } = require('../services/aiService');
 const User = require('../models/User');
 
-// Suggested prompts for the frontend UI
+// Suggested prompts for the frontend UI (English by default, native language supported)
 const DEFAULT_SUGGESTIONS = [
-  'Suggest a balanced high-protein breakfast under 450 calories',
-  'Design a 30-minute home workout for building core and upper body strength',
-  'How do I stay hydrated throughout a busy workday?',
-  'What are effective sleep hygiene habits to wake up energized?',
-  'How can I stick to my workout routine when motivation drops?'
+  'How much protein is in 100g chicken breast?',
+  'Give me a healthy oats breakfast recipe with steps',
+  'Nutrition breakdown of 2 boiled eggs',
+  'Healthy high-protein dinner recipe with cooking steps',
+  'How to lose fat while keeping muscle with diet and workout?'
 ];
 
-// @desc    Send message to AI Coach
+// @desc    Send message or food photo to AI Coach
 // @route   POST /api/ai/chat
 // @access  Private
 exports.chatWithCoach = async (req, res, next) => {
   try {
-    const { message } = req.body;
+    const { message, image, history } = req.body;
 
-    if (!message || typeof message !== 'string' || message.trim().length === 0) {
-      return res.status(400).json({ success: false, message: 'Message text is required.' });
-    }
+    const hasMessage = Boolean(message && typeof message === 'string' && message.trim().length > 0);
+    const hasImage = Boolean(image && typeof image === 'string' && image.trim().length > 0);
 
-    if (message.length > 500) {
+    if (!hasMessage && !hasImage) {
       return res.status(400).json({
         success: false,
-        message: 'Message is too long. Please keep queries under 500 characters for optimal advice.'
+        message: 'Please provide a question or upload a food photo (অনুগ্রহ করে কোনো প্রশ্ন লিখুন অথবা খাবারের ছবি দিন).'
+      });
+    }
+
+    if (hasMessage && message.length > 4000) {
+      return res.status(400).json({
+        success: false,
+        message: 'Message is too long. Please keep queries under 4,000 characters for optimal advice.'
       });
     }
 
@@ -33,7 +39,12 @@ exports.chatWithCoach = async (req, res, next) => {
       'fitnessGoal dailyCalorieTarget dailyWaterTarget activityLevel foodPreference dailySleepTarget workoutExperience'
     );
 
-    const result = await askAILifestyleAssistant(message.trim(), user);
+    const result = await askAILifestyleAssistant({
+      message: hasMessage ? message.trim() : '',
+      image: hasImage ? image.trim() : null,
+      history: Array.isArray(history) ? history : [],
+      userProfile: user
+    });
 
     res.json({
       success: true,
@@ -64,11 +75,11 @@ exports.getAIStatus = async (req, res) => {
     success: true,
     data: {
       provider: 'Google Gemini',
-      model: isKeyConfigured ? 'gemini-2.5-flash' : 'FitLife Deterministic Fallback Engine',
+      model: isKeyConfigured ? 'gemini-2.0-flash / gemini-1.5-flash' : 'LifeSync Verified Health & Nutrition Engine',
       isConfigured: isKeyConfigured,
       statusMessage: isKeyConfigured
-        ? 'Gemini API is connected.'
-        : 'Gemini API key is not configured in backend .env. Deterministic lifestyle optimization engine is active and fully functional.',
+        ? 'Real AI Active: Google Gemini 2.0 Flash is connected with multimodal vision & ChatGPT-grade conversation.'
+        : 'LifeSync Nutrition & Cooking Engine is active. To enable live multimodal ChatGPT/Gemini AI, add GEMINI_API_KEY in backend/.env.',
       suggestions: DEFAULT_SUGGESTIONS
     }
   });

@@ -20,17 +20,17 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
 
-  const fetchDashboard = async (targetDate) => {
+  const fetchDashboard = async (targetDate, silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const url = targetDate ? `/dashboard?date=${targetDate}` : '/dashboard';
       const res = await api.get(url);
       setData(res.data);
     } catch (err) {
       console.error('Failed to load dashboard:', err);
-      toast.error('Failed to load dashboard data');
+      if (!silent) toast.error('Failed to load dashboard data');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -39,12 +39,27 @@ export default function Dashboard() {
   }, [selectedDate]);
 
   const handleQuickWater = async (amount) => {
+    setData((prev) => {
+      if (!prev?.today?.water) return prev;
+      return {
+        ...prev,
+        today: {
+          ...prev.today,
+          water: {
+            ...prev.today.water,
+            completed: (prev.today.water.completed || 0) + amount
+          }
+        }
+      };
+    });
+
     try {
       await api.post('/progress/water', { amount });
       toast.success(`+${amount}ml water logged!`);
-      fetchDashboard(selectedDate);
+      fetchDashboard(selectedDate, true);
     } catch (err) {
       toast.error('Failed to log water');
+      fetchDashboard(selectedDate, true);
     }
   };
 
@@ -232,9 +247,9 @@ export default function Dashboard() {
               <Link to="/water" className="text-cyan-500 hover:underline">Open Dedicated Water Tracker →</Link>
             </p>
           </div>
-          <div className="w-full bg-gray-100 dark:bg-dark-700 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-gray-100 dark:bg-dark-700 h-2.5 rounded-full overflow-hidden">
             <div
-              className="bg-cyan-500 h-full rounded-full transition-all duration-500"
+              className="h-full rounded-full transition-[width] duration-[2200ms] ease-in-out bg-gradient-to-r from-cyan-500 via-sky-300 to-cyan-500 animate-water-flow"
               style={{ width: `${Math.min((waterConsumed / waterTarget) * 100, 100)}%` }}
             />
           </div>

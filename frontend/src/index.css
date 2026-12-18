@@ -130,4 +130,572 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  .animate-water-wave-left {
+    animation: waterWaveLeft 4.2s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-water-wave-right {
+    animation: waterWaveRight 5.8s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-water-wave-slow {
+    animation: waterWaveLeft 7.2s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-water-bob {
+    animation: waterWaveBob 3.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-water-flow {
+    background-size: 200% 100%;
+    animation: waterFlowGradient 3.5s linear infinite;
+  }
+}
+
+@keyframes waterWaveLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes waterWaveRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waterWaveBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(0, -180px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes waterFlowGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* ─── Global Animated Icon System (All Lucide Icons) ─── */
+svg.lucide:not(.animate-spin):not(.animated-logo-icon) {
+  transform-origin: center;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+  animation: iconGentleBreathe 3.4s ease-in-out infinite;
+}
+
+/* Vitals & Heartbeat */
+svg.lucide.lucide-heart:not(.animate-spin),
+svg.lucide.lucide-heart-pulse:not(.animate-spin),
+svg.lucide.lucide-activity:not(.animate-spin) {
+  animation: iconHeartbeat 2.2s ease-in-out infinite;
+}
+
+/* Flame */
+svg.lucide.lucide-flame:not(.animate-spin) {
+  transform-origin: center bottom;
+  animation: iconFlameFlicker 2.1s ease-in-out infinite;
+}
+
+/* Hydration Droplets */
+svg.lucide.lucide-droplets:not(.animate-spin) {
+  animation: iconDropletBob 2.8s ease-in-out infinite;
+}
+
+/* Sparkles & Stars */
+svg.lucide.lucide-sparkles:not(.animate-spin),
+svg.lucide.lucide-star:not(.animate-spin) {
+  animation: iconTwinkle 3s ease-in-out infinite;
+}
+
+/* Energy Zap */
+svg.lucide.lucide-zap:not(.animate-spin) {
+  animation: iconZapPulse 2.4s ease-in-out infinite;
+}
+
+/* Trophies, Crowns & Awards */
+svg.lucide.lucide-trophy:not(.animate-spin),
+svg.lucide.lucide-crown:not(.animate-spin),
+svg.lucide.lucide-award:not(.animate-spin) {
+  animation: iconFloatTilt 3.2s ease-in-out infinite;
+}
+
+/* Fitness & Goals */
+svg.lucide.lucide-dumbbell:not(.animate-spin):not(.animated-logo-icon) {
+  animation: iconDumbbellLift 2.6s ease-in-out infinite;
+}
+
+svg.lucide.lucide-swords:not(.animate-spin) {
+  animation: iconSwordsClash 2.8s ease-in-out infinite;
+}
+
+svg.lucide.lucide-target:not(.animate-spin) {
+  animation: iconFocusPulse 2.8s ease-in-out infinite;
+}
+
+/* Analytics & Dashboard */
+svg.lucide.lucide-trending-up:not(.animate-spin),
+svg.lucide.lucide-bar-chart3:not(.animate-spin),
+svg.lucide.lucide-pie-chart:not(.animate-spin),
+svg.lucide.lucide-layout-dashboard:not(.animate-spin) {
+  animation: iconMomentumFloat 3.2s ease-in-out infinite;
+}
+
+/* Food, Kitchen & Scale */
+svg.lucide.lucide-chef-hat:not(.animate-spin),
+svg.lucide.lucide-utensils:not(.animate-spin),
+svg.lucide.lucide-utensils-crossed:not(.animate-spin),
+svg.lucide.lucide-apple:not(.animate-spin),
+svg.lucide.lucide-beef:not(.animate-spin),
+svg.lucide.lucide-coffee:not(.animate-spin),
+svg.lucide.lucide-salad:not(.animate-spin),
+svg.lucide.lucide-sandwich:not(.animate-spin),
+svg.lucide.lucide-scale:not(.animate-spin) {
+  animation: iconFoodSway 3.4s ease-in-out infinite;
+}
+
+/* Sun & Settings Gears */
+svg.lucide.lucide-sun:not(.animate-spin) {
+  animation: iconSlowSpin 18s linear infinite;
+}
+
+svg.lucide.lucide-settings:not(.animate-spin) {
+  animation: iconSlowSpin 14s linear infinite;
+}
+
+/* Moon, Compass & Clocks */
+svg.lucide.lucide-moon:not(.animate-spin) {
+  animation: iconMoonSway 4s ease-in-out infinite;
+}
+
+svg.lucide.lucide-compass:not(.animate-spin) {
+  animation: iconCompassSweep 4s ease-in-out infinite;
+}
+
+svg.lucide.lucide-clock:not(.animate-spin),
+svg.lucide.lucide-history:not(.animate-spin),
+svg.lucide.lucide-calendar:not(.animate-spin) {
+  animation: iconClockWiggle 3.8s ease-in-out infinite;
+}
+
+/* Refresh / Rotate / Undo (idle state) */
+svg.lucide.lucide-refresh-cw:not(.animate-spin),
+svg.lucide.lucide-rotate-ccw:not(.animate-spin),
+svg.lucide.lucide-undo2:not(.animate-spin) {
+  animation: iconRefreshRock 3.6s ease-in-out infinite;
+}
+
+/* AI Bot & Bell Alerts */
+svg.lucide.lucide-bot:not(.animate-spin) {
+  animation: iconBotFloat 2.8s ease-in-out infinite;
+}
+
+svg.lucide.lucide-bell:not(.animate-spin) {
+  transform-origin: top center;
+  animation: iconBellRing 3.6s ease-in-out infinite;
+}
+
+/* Directional Arrows, Chevrons, Send & Play */
+svg.lucide.lucide-arrow-right:not(.animate-spin),
+svg.lucide.lucide-chevron-right:not(.animate-spin),
+svg.lucide.lucide-send:not(.animate-spin),
+svg.lucide.lucide-play:not(.animate-spin),
+svg.lucide.lucide-log-out:not(.animate-spin) {
+  animation: iconNudgeRight 2.4s ease-in-out infinite;
+}
+
+svg.lucide.lucide-arrow-left:not(.animate-spin),
+svg.lucide.lucide-chevron-left:not(.animate-spin) {
+  animation: iconNudgeLeft 2.4s ease-in-out infinite;
+}
+
+svg.lucide.lucide-chevron-down:not(.animate-spin),
+svg.lucide.lucide-download:not(.animate-spin) {
+  animation: iconNudgeDown 2.4s ease-in-out infinite;
+}
+
+/* Checkmarks & Completion */
+svg.lucide.lucide-check:not(.animate-spin),
+svg.lucide.lucide-check-check:not(.animate-spin),
+svg.lucide.lucide-circle-check:not(.animate-spin),
+svg.lucide.lucide-circle-check-big:not(.animate-spin),
+svg.lucide.lucide-user-check:not(.animate-spin) {
+  animation: iconCheckPulse 2.8s ease-in-out infinite;
+}
+
+/* Security & Status Badges */
+svg.lucide.lucide-shield:not(.animate-spin),
+svg.lucide.lucide-shield-check:not(.animate-spin),
+svg.lucide.lucide-shield-alert:not(.animate-spin),
+svg.lucide.lucide-circle-alert:not(.animate-spin),
+svg.lucide.lucide-triangle-alert:not(.animate-spin),
+svg.lucide.lucide-info:not(.animate-spin),
+svg.lucide.lucide-lock:not(.animate-spin),
+svg.lucide.lucide-key-round:not(.animate-spin) {
+  animation: iconShieldPulse 3.2s ease-in-out infinite;
+}
+
+/* Search & Interactive Tools */
+svg.lucide.lucide-search:not(.animate-spin) {
+  animation: iconSearchSweep 3.2s ease-in-out infinite;
+}
+
+svg.lucide.lucide-pen:not(.animate-spin),
+svg.lucide.lucide-pen-line:not(.animate-spin),
+svg.lucide.lucide-sliders-vertical:not(.animate-spin),
+svg.lucide.lucide-filter:not(.animate-spin) {
+  animation: iconGentleTilt 3.2s ease-in-out infinite;
+}
+
+/* Interactive Hover & Tap Response */
+a:hover svg.lucide:not(.animated-logo-icon),
+button:hover svg.lucide:not(.animated-logo-icon),
+.group:hover svg.lucide:not(.animated-logo-icon),
+[role="button"]:hover svg.lucide:not(.animated-logo-icon),
+.card-hover:hover svg.lucide:not(.animated-logo-icon) {
+  scale: 1.18;
+}
+
+a:active svg.lucide:not(.animated-logo-icon),
+button:active svg.lucide:not(.animated-logo-icon) {
+  scale: 0.92;
+}
+
+button:hover svg.lucide.lucide-trash2 {
+  animation: iconTrashShake 0.45s ease-in-out;
+}
+
+button:hover svg.lucide.lucide-pen,
+button:hover svg.lucide.lucide-pen-line {
+  animation: iconEditWiggle 0.45s ease-in-out;
+}
+
+@keyframes iconGentleBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) scale(1.06);
+  }
+}
+
+@keyframes iconHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.16);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes iconFlameFlicker {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1, 1);
+  }
+  33% {
+    transform: translate3d(0, -1.5px, 0) rotate(3deg) scale(1.07, 1.1);
+  }
+  66% {
+    transform: translate3d(0, -0.5px, 0) rotate(-2deg) scale(0.97, 1.05);
+  }
+}
+
+@keyframes iconDropletBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(4deg) scale(1.07);
+  }
+}
+
+@keyframes iconTwinkle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(12deg) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes iconZapPulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.12);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.06);
+  }
+  75% {
+    transform: rotate(0deg) scale(1.1);
+  }
+}
+
+@keyframes iconFloatTilt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(3deg) scale(1.06);
+  }
+}
+
+@keyframes iconDumbbellLift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) rotate(4deg) scale(1.06);
+  }
+}
+
+@keyframes iconSwordsClash {
+  0%, 100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.08);
+  }
+}
+
+@keyframes iconFocusPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+
+@keyframes iconMomentumFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1px, -2px, 0) scale(1.07);
+  }
+}
+
+@keyframes iconFoodSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) rotate(3deg) scale(1.05);
+  }
+}
+
+@keyframes iconSlowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes iconMoonSway {
+  0%, 100% {
+    transform: rotate(-6deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(6deg) translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes iconCompassSweep {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg) scale(1.06);
+  }
+}
+
+@keyframes iconClockWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}
+
+@keyframes iconRefreshRock {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg) scale(1.05);
+  }
+}
+
+@keyframes iconBotFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(2deg) scale(1.06);
+  }
+}
+
+@keyframes iconBellRing {
+  0%, 60%, 100% {
+    transform: rotate(0deg);
+  }
+  66% {
+    transform: rotate(14deg);
+  }
+  72% {
+    transform: rotate(-12deg);
+  }
+  78% {
+    transform: rotate(8deg);
+  }
+  84% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes iconNudgeRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+@keyframes iconNudgeLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes iconNudgeDown {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+@keyframes iconCheckPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes iconShieldPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes iconSearchSweep {
+  0%, 100% {
+    transform: rotate(-5deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.06);
+  }
+}
+
+@keyframes iconGentleTilt {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.06);
+  }
+}
+
+@keyframes iconTrashShake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes iconEditWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  33% {
+    transform: rotate(-12deg) translateY(-1px);
+  }
+  66% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg.lucide {
+    animation: none !important;
+    transition: none !important;
+  }
 }
